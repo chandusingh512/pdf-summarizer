@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Summarize PDF — PDF Summarizer AI</title>
+    <link rel="stylesheet" href="/css/variables.css">
+    <link rel="stylesheet" href="/css/layout.css">
+    <link rel="stylesheet" href="/css/components.css">
+    <script src="/js/theme.js"></script>
+</head>
+<body>
+
+<nav class="nav">
+    <div class="container">
+        <a href="/" class="nav-logo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="16" y1="13" x2="8" y2="13"/>
+                <line x1="16" y1="17" x2="8" y2="17"/>
+                <polyline points="10 9 9 9 8 9"/>
+            </svg>
+            PDF Summarizer AI
+        </a>
+        <ul class="nav-links">
+            <li><span id="usage-badge" class="usage-badge" aria-live="polite">Loading...</span></li>
+            <li><button class="theme-toggle" type="button" aria-label="Toggle theme"></button></li>
+            <li><a href="/" class="btn btn-secondary btn-sm">Home</a></li>
+        </ul>
+    </div>
+</nav>
+
+<main class="app-layout">
+    <h2>Summarize a PDF</h2>
+    <p class="subtitle">Upload a PDF document and choose how you want it summarized.</p>
+
+    <div id="upload-section" class="glass" style="padding: var(--space-xl);">
+        <div id="upload-zone" class="upload-zone">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/>
+                <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+            <p>Drag and drop your PDF here, or click to browse</p>
+            <p class="upload-hint">PDF files only &bull; Max 50 MB &bull; Up to 20 pages (free)</p>
+            <input type="file" id="file-input" accept=".pdf" aria-label="Choose PDF file">
+        </div>
+
+        <div id="file-info" class="file-info" style="display: none;">
+            <div>
+                <div class="file-name" id="file-name"></div>
+                <div class="file-size" id="file-size"></div>
+            </div>
+            <button class="remove-file" id="remove-file" type="button" aria-label="Remove file">&times;</button>
+        </div>
+
+        <div class="form-group" style="margin-top: var(--space-lg);">
+            <label for="summary-type">Summary Type</label>
+            <select id="summary-type" class="form-select">
+                <option value="detailed">Detailed Summary (key points + sections)</option>
+                <option value="quick">Quick Summary (one paragraph)</option>
+                <option value="bullets">Bullet Points Only</option>
+                <option value="custom">Custom Question</option>
+            </select>
+        </div>
+
+        <div id="custom-prompt-group" class="form-group" style="display: none;">
+            <label for="custom-prompt">Your Question</label>
+            <textarea id="custom-prompt" class="form-textarea" placeholder="e.g., What are the main arguments in this paper?"></textarea>
+        </div>
+
+        <button id="summarize-btn" class="btn btn-primary" disabled>
+            Summarize PDF
+        </button>
+    </div>
+
+    <div id="loading" class="loading-overlay" role="status" aria-live="polite">
+        <div class="progress-ring-wrapper">
+            <svg class="progress-ring" viewBox="0 0 120 120">
+                <circle class="progress-ring-bg" cx="60" cy="60" r="52"/>
+                <circle id="progress-circle" class="progress-ring-fill" cx="60" cy="60" r="52"/>
+            </svg>
+            <span id="progress-percent" class="progress-percent">0%</span>
+        </div>
+        <span id="loading-text" class="loading-text">Uploading PDF...</span>
+        <div id="progress-steps" class="progress-steps"></div>
+    </div>
+
+    <div id="summary-result" class="summary-result" role="region" aria-label="Summary result">
+        <div class="glass" style="padding: var(--space-xl);">
+            <div class="summary-header">
+                <h3>Summary</h3>
+                <div class="summary-actions">
+                    <button id="copy-btn" class="btn btn-secondary btn-sm">Copy</button>
+                    <button id="download-btn" class="btn btn-secondary btn-sm">Download</button>
+                    <button id="new-btn" class="btn btn-secondary btn-sm">New Summary</button>
+                </div>
+            </div>
+            <div id="summary-content" class="summary-content"></div>
+            <div id="summary-meta" class="summary-meta"></div>
+        </div>
+    </div>
+</main>
+
+<footer class="footer-fixed">
+    <p>PDF Summarizer AI &mdash; Developed by Chandu Singh</p>
+</footer>
+
+<div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+<script src="/js/app.js" type="module"></script>
+
+</body>
+</html>

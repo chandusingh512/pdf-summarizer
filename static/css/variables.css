@@ -1,0 +1,77 @@
+/* ── Light theme (default) ────────────────────────────────────────── */
+:root {
+    --bg-primary: #f0f2f5;
+    --bg-secondary: #e4e7ec;
+    --bg-gradient: linear-gradient(135deg, #e8eaf0 0%, #d6dae4 50%, #eef0f5 100%);
+    --bg-blob-1: rgba(108, 99, 255, 0.08);
+    --bg-blob-2: rgba(52, 211, 153, 0.06);
+
+    --glass-bg: rgba(255, 255, 255, 0.55);
+    --glass-bg-hover: rgba(255, 255, 255, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.6);
+    --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+    --glass-blur: blur(18px);
+
+    --nav-bg: rgba(255, 255, 255, 0.72);
+    --footer-bg: rgba(255, 255, 255, 0.82);
+
+    --text-primary: #1a1a2e;
+    --text-secondary: #4a4a6a;
+    --text-muted: #8888a8;
+
+    --accent: #6c63ff;
+    --accent-hover: #5b52ee;
+    --accent-glow: rgba(108, 99, 255, 0.25);
+    --accent-soft: rgba(108, 99, 255, 0.1);
+    --success: #10b981;
+    --warning: #f59e0b;
+    --error: #ef4444;
+
+    --input-bg: rgba(255, 255, 255, 0.6);
+
+    --radius-sm: 10px;
+    --radius-md: 14px;
+    --radius-lg: 20px;
+
+    --space-xs: 0.25rem;
+    --space-sm: 0.5rem;
+    --space-md: 1rem;
+    --space-lg: 1.5rem;
+    --space-xl: 2.5rem;
+    --space-2xl: 4rem;
+
+    --transition: 0.3s ease;
+    --font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+/* ── Dark theme ──────────────────────────────────────────────────── */
+[data-theme="dark"] {
+    --bg-primary: #0a0a1a;
+    --bg-secondary: #12122a;
+    --bg-gradient: linear-gradient(135deg, #0a0a1a 0%, #1a1a3e 50%, #0f0f2d 100%);
+    --bg-blob-1: rgba(108, 99, 255, 0.12);
+    --bg-blob-2: rgba(52, 211, 153, 0.08);
+
+    --glass-bg: rgba(255, 255, 255, 0.06);
+    --glass-bg-hover: rgba(255, 255, 255, 0.1);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+    --glass-blur: blur(20px);
+
+    --nav-bg: rgba(10, 10, 26, 0.85);
+    --footer-bg: rgba(10, 10, 26, 0.92);
+
+    --text-primary: #f0f0f8;
+    --text-secondary: #a0a0c0;
+    --text-muted: #6a6a8a;
+
+    --accent: #7c73ff;
+    --accent-hover: #8b83ff;
+    --accent-glow: rgba(124, 115, 255, 0.35);
+    --accent-soft: rgba(124, 115, 255, 0.15);
+    --success: #34d399;
+    --warning: #fbbf24;
+    --error: #f87171;
+
+    --input-bg: rgba(255, 255, 255, 0.05);
+}
