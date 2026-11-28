@@ -1,0 +1,34 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: PDF Summarizer FastAPI backend (Lambda Function URL = no API Gateway cost)
+
+Parameters:
+  LicenseSigningKey: { Type: String, NoEcho: true }
+  LemonSqueezyProductId: { Type: String }
+  GeminiApiKey: { Type: String, NoEcho: true, Default: "" }
+
+Resources:
+  Api:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: .
+      Handler: backend.main.handler
+      Runtime: python3.12
+      Architectures: [x86_64]
+      MemorySize: 1024
+      Timeout: 30
+      Environment:
+        Variables:
+          LICENSE_SIGNING_KEY: !Ref LicenseSigningKey
+          LEMON_SQUEEZY_PRODUCT_ID: !Ref LemonSqueezyProductId
+          GEMINI_API_KEY: !Ref GeminiApiKey
+      FunctionUrlConfig:
+        AuthType: NONE
+        Cors:
+          AllowOrigins: ["*"]
+          AllowMethods: ["GET", "POST"]
+          AllowHeaders: ["authorization", "content-type"]
+
+Outputs:
+  ApiUrl:
+    Value: !GetAtt ApiUrl.FunctionUrl

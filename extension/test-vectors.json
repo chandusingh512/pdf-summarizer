@@ -1,0 +1,8 @@
+{
+  "now": 1800000000,
+  "publicKey": "XPepvXvPrNLtSUhkUF_z1C_cvNax2lzDmb_l4SwJv_0",
+  "good": "eyJ2IjoxLCJsayI6ImUxMWRhNzgyN2VkMDdlNDMiLCJpaWQiOiJpbnN0LTEiLCJpYXQiOjE4MDAwMDAwMDAsImV4cCI6MTgwNzc3NjAwMH0.r1cZv8yYxIcEI89eGqzwLe_zNgejeEZKIEg4sDpDeudMrmRlwgYp39eRMWFS0x_azZFdFnXTwxzR2J-iHW7dBw",
+  "tampered": "eyJ2IjogMSwgImxrIjogIngiLCAiaWlkIjogImV2aWwiLCAiaWF0IjogMTgwMDAwMDAwMCwgImV4cCI6IDI4MDAwMDAwMDB9.r1cZv8yYxIcEI89eGqzwLe_zNgejeEZKIEg4sDpDeudMrmRlwgYp39eRMWFS0x_azZFdFnXTwxzR2J-iHW7dBw",
+  "expiredAt": 1807776001,
+  "wrongKeyPublic": "bCnEJ6yPMZZbeSXXpxA-AXHMCn1OZN9iRCkYmpFWwbc"
+}

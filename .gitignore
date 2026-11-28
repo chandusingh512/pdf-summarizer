@@ -4,3 +4,10 @@ data/
 __pycache__/
 *.pyc
 .venv/
+
+extension/node_modules/
+extension/out/
+extension/wheels/
+extension/python/
+*.vsix
+.pytest_cache/

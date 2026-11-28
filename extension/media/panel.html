@@ -1,0 +1,40 @@
+<div class="wrap">
+  <header class="glass">
+    <h1>PDF Summarizer <span class="chip">100% local</span></h1>
+    <div class="row">
+      <span id="badge" class="badge">Free</span>
+      <button id="activate" class="hidden">Activate license</button>
+      <button id="buy" class="hidden">Buy a license</button>
+    </div>
+  </header>
+
+  <section class="glass drop">
+    <div class="row" style="justify-content:center">
+      <select id="mode" aria-label="Summary style">
+        <option value="detailed">Detailed</option>
+        <option value="quick">Quick</option>
+        <option value="bullets">Bullet points</option>
+      </select>
+      <button id="pick" class="primary">Choose a PDF…</button>
+    </div>
+    <p>Processed on your machine. Nothing is uploaded.</p>
+  </section>
+
+  <section id="busy" class="glass row hidden" role="status"><div class="spinner"></div><span id="busyText">Reading…</span></section>
+  <section id="err" class="glass hidden" role="alert"><div class="error" id="errText"></div></section>
+
+  <section id="out" class="glass hidden">
+    <div class="meta" id="meta"></div>
+    <div id="notice" class="notice hidden"></div>
+    <div id="summary"></div>
+    <div class="row" style="margin-top:12px">
+      <button id="copy">Copy</button>
+      <button id="ai" class="hidden">AI summary (online)…</button>
+    </div>
+  </section>
+
+  <section id="aiOut" class="glass hidden">
+    <div class="meta"><span class="chip">AI · sent online</span></div>
+    <div id="aiSummary"></div>
+  </section>
+</div>

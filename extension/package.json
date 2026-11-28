@@ -1,0 +1,54 @@
+{
+  "name": "pdf-summarizer-local",
+  "displayName": "PDF Summarizer (Private)",
+  "description": "Summarize PDFs inside VS Code. Runs locally via Pyodide: your files never leave your machine.",
+  "version": "0.1.0",
+  "publisher": "your-publisher-id",
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Other"],
+  "main": "./out/extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "commands": [
+      { "command": "pdfSummarizer.open", "title": "PDF Summarizer: Open" },
+      { "command": "pdfSummarizer.summarizeFile", "title": "PDF Summarizer: Summarize this PDF" },
+      { "command": "pdfSummarizer.activateLicense", "title": "PDF Summarizer: Activate License" },
+      { "command": "pdfSummarizer.deactivateLicense", "title": "PDF Summarizer: Remove License from this Device" }
+    ],
+    "menus": {
+      "explorer/context": [
+        { "command": "pdfSummarizer.summarizeFile", "when": "resourceExtname == .pdf", "group": "navigation" }
+      ]
+    },
+    "configuration": {
+      "title": "PDF Summarizer",
+      "properties": {
+        "pdfSummarizer.apiBaseUrl": {
+          "type": "string",
+          "default": "https://api.example.com",
+          "description": "Backend used ONLY for license activation and opt-in online AI summaries."
+        },
+        "pdfSummarizer.purchaseUrl": {
+          "type": "string",
+          "default": "https://your-store.lemonsqueezy.com/buy/your-product",
+          "description": "Checkout page opened by 'Buy a license'."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "prepare:assets": "node scripts/prepare-assets.mjs",
+    "compile": "tsc -p .",
+    "test": "npm run compile && node --test out/test",
+    "package": "npm run prepare:assets && npm run compile && vsce package"
+  },
+  "dependencies": {
+    "pyodide": "0.26.4"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.0.0",
+    "typescript": "^5.4.0"
+  }
+}

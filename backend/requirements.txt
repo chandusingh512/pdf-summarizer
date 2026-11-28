@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+mangum
+python-multipart
+pypdf
+httpx
+cryptography
+google-genai
